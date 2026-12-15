@@ -6,8 +6,6 @@ Overhear is a Chrome extension that listens to the audio of one tab – an inter
 
 Example: open a French station on [radio.garden](https://radio.garden), press **Start**, and follow the broadcast in English or Polish in real time.
 
-> 🎬 
-
 https://github.com/user-attachments/assets/69c520e0-7dd6-4950-8567-f8b3b3f825aa
 
 
