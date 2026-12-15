@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Overhear",
+  "version": "2.0.1",
+  "description": "Live subtitles, translation and narration for any browser tab – radio, streams, videos.",
+  "permissions": ["tabCapture", "offscreen", "storage", "scripting", "activeTab", "tts", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Overhear"
+  }
+}

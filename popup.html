@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body{font-family:system-ui,sans-serif;width:350px;margin:0;padding:12px;font-size:13px;background:#16161a;color:#eee}
+  h1{font-size:15px;margin:0 0 2px}
+  .tag{color:#888;font-size:11px;margin-bottom:8px}
+  label{display:block;margin:8px 0 2px;color:#aaa;font-size:12px}
+  input,select{width:100%;box-sizing:border-box;padding:6px;background:#222228;color:#eee;border:1px solid #333;border-radius:6px}
+  .row{display:flex;gap:8px}.row>div{flex:1}
+  fieldset{border:1px solid #333;border-radius:8px;margin:10px 0;padding:4px 10px 10px}
+  legend{color:#888;font-size:11px;padding:0 4px}
+  button#go{width:100%;margin-top:12px;padding:10px;font-size:14px;font-weight:600;border:0;border-radius:8px;cursor:pointer;background:#2e7d32;color:#fff}
+  button#go.on{background:#c62828}
+  #status{margin-top:8px;color:#aaa;font-size:12px;min-height:16px}
+  .hint{color:#777;font-size:11px;margin-top:3px}
+  .warn{color:#d9a440}
+  .chk{display:flex;gap:6px;align-items:center;color:#ddd;font-size:13px;margin:8px 0 2px}
+  .chk input{width:auto}
+  input[type=range]{padding:0}
+  button.small{margin-top:8px;padding:5px 10px;background:#333;color:#eee;border:0;border-radius:6px;cursor:pointer}
+  .hidden{display:none}
+  a{color:#8ab4ff}
+</style>
+</head>
+<body>
+  <h1>👂 Overhear</h1>
+  <div class="tag">Live subtitles, translation &amp; narration for any browser tab</div>
+
+  <label>Preset</label>
+  <select id="preset">
+    <option value="">— custom —</option>
+    <option value="free">Free: Groq Whisper + Chrome built-in translator</option>
+    <option value="groq">Groq Whisper + Groq LLM translation</option>
+    <option value="openai">OpenAI (paid)</option>
+    <option value="local">Local: Whisper server + Ollama (offline)</option>
+  </select>
+
+  <div class="row">
+    <div>
+      <label>Source language</label>
+      <select id="sourceLang">
+        <option value="auto">auto-detect</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="ru">Russian</option>
+        <option value="uk">Ukrainian</option>
+        <option value="pl">Polish</option>
+        <option value="en">English</option>
+        <option value="es">Spanish</option>
+        <option value="it">Italian</option>
+        <option value="pt">Portuguese</option>
+        <option value="nl">Dutch</option>
+        <option value="no">Norwegian</option>
+        <option value="sv">Swedish</option>
+        <option value="tr">Turkish</option>
+        <option value="ar">Arabic</option>
+        <option value="he">Hebrew</option>
+        <option value="fa">Persian</option>
+        <option value="zh">Chinese</option>
+        <option value="ja">Japanese</option>
+        <option value="ko">Korean</option>
+      </select>
+    </div>
+    <div>
+      <label>Mode</label>
+      <select id="mode">
+        <option value="translate">Transcribe + translate</option>
+        <option value="transcribe">Transcribe only</option>
+        <option value="whisper_en">Whisper → English</option>
+      </select>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>Speech-to-text (Whisper, OpenAI-compatible API)</legend>
+    <label>Base URL</label><input id="sttBase">
+    <label>API key</label><input id="sttKey" type="password" placeholder="e.g. gsk_… from console.groq.com">
+    <label>Model</label><input id="sttModel">
+    <div class="hint">“Whisper → English” on Groq needs <code>whisper-large-v3</code> (not turbo).</div>
+  </fieldset>
+
+  <fieldset id="trBox">
+    <legend>Translation</legend>
+    <div class="row">
+      <div>
+        <label>Translator</label>
+        <select id="translator">
+          <option value="chrome">Chrome built-in (free, on-device)</option>
+          <option value="deepl">DeepL API (free tier / paid)</option>
+          <option value="gcloud">Google Cloud Translation (paid, free tier)</option>
+          <option value="llm">LLM (OpenAI-compatible)</option>
+          <option value="google_free">Google Translate – unofficial endpoint</option>
+        </select>
+      </div>
+      <div>
+        <label>Translate to</label>
+        <select id="targetLang">
+          <option value="en">English</option>
+          <option value="pl">Polish</option>
+          <option value="de">German</option>
+          <option value="fr">French</option>
+          <option value="es">Spanish</option>
+          <option value="it">Italian</option>
+          <option value="uk">Ukrainian</option>
+          <option value="ru">Russian</option>
+          <option value="nl">Dutch</option>
+          <option value="pt">Portuguese</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="box-chrome" class="trbox">
+      <label class="chk"><input type="checkbox" id="unofficialFallback"> If unavailable, fall back to unofficial Google endpoint</label>
+      <div class="hint">Needs Chrome 138+ on desktop. Language packs download once, then work offline.</div>
+    </div>
+    <div id="box-google_free" class="trbox">
+      <div class="hint warn">Undocumented endpoint used by many tools. Free and keyless, but can be rate-limited or stop working at any time. Personal use only.</div>
+    </div>
+    <div id="box-deepl" class="trbox">
+      <label>DeepL API key</label><input id="deeplKey" type="password" placeholder="free keys end with :fx">
+      <div class="hint">Best quality for European languages. Free plan: 500,000 characters / month.</div>
+    </div>
+    <div id="box-gcloud" class="trbox">
+      <label>Google Cloud API key</label><input id="gcloudKey" type="password" placeholder="AIza…">
+      <div class="hint">Official Google Translate API. Restrict the key to “Cloud Translation API” and set a budget alert.</div>
+    </div>
+    <div id="box-llm" class="trbox">
+      <label>Base URL</label><input id="llmBase">
+      <label>API key</label><input id="llmKey" type="password">
+      <label>Model</label><input id="llmModel">
+      <div class="hint">Best with sentence fragments and context. Works with Groq, OpenAI, OpenRouter, Ollama…</div>
+    </div>
+  </fieldset>
+
+  <div class="row">
+    <div><label>Min chunk (s)</label><input id="minSec" type="number" step="0.5"></div>
+    <div><label>Max chunk (s)</label><input id="maxSec" type="number" step="0.5"></div>
+    <div><label>Silence gate</label><input id="silenceGate" type="number" step="0.001"></div>
+  </div>
+  <div class="hint">Shorter chunks = lower delay, lower accuracy. On Groq's free tier keep 6–12 s.</div>
+
+  <fieldset>
+    <legend>📻 Tab audio (live)</legend>
+    <label class="chk"><input type="checkbox" id="tabMuted"> Mute tab (subtitles only)</label>
+    <label>Tab volume: <b id="tabVolumeVal"></b></label>
+    <input type="range" id="tabVolume" min="0" max="100" step="1">
+  </fieldset>
+
+  <fieldset>
+    <legend>🎵 Song recognition (live)</legend>
+    <label class="chk"><input type="checkbox" id="songTitles"> Show track titles from internet radio streams (free)</label>
+    <label>AudD token (optional, for the 🎵 button)</label>
+    <input id="auddToken" type="password" placeholder="audd.io – 300 free recognitions">
+  </fieldset>
+
+  <fieldset>
+    <legend>🗣 Narrator (live)</legend>
+    <label class="chk"><input type="checkbox" id="ttsOn"> Read translations aloud</label>
+    <label>Voice</label>
+    <select id="ttsVoice"></select>
+    <label class="chk"><input type="checkbox" id="ttsAllVoices"> Show voices in all languages</label>
+    <label>Speed: <b id="ttsRateVal"></b></label>
+    <input type="range" id="ttsRate" min="0.5" max="2.5" step="0.05">
+    <label>Narrator volume: <b id="ttsVolumeVal"></b></label>
+    <input type="range" id="ttsVolume" min="0" max="100" step="1">
+    <label class="chk"><input type="checkbox" id="ttsDuck"> Lower tab volume while narrator speaks</label>
+    <button id="ttsTest" type="button" class="small">▶ Test voice</button>
+    <div class="hint">If the narrator falls behind, it speeds up and skips the oldest lines.</div>
+  </fieldset>
+
+  <button id="go">▶ Start on this tab</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
