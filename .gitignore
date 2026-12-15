@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# never commit secrets
+.env
+*.key
+secrets*
+
+# local recordings / transcripts
+*.wav
+*-transcript-*.txt
+
+# build artifacts
+*.zip
+*.crx
+*.pem
