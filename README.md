@@ -6,7 +6,11 @@ Overhear is a Chrome extension that listens to the audio of one tab – an inter
 
 Example: open a French station on [radio.garden](https://radio.garden), press **Start**, and follow the broadcast in English or Polish in real time.
 
-> 🎬 *Demo GIF goes here* (`docs/demo.gif`)
+> 🎬 
+
+https://github.com/user-attachments/assets/69c520e0-7dd6-4950-8567-f8b3b3f825aa
+
+
 
 ---
 
@@ -113,13 +117,3 @@ Built with AI assistance (Claude). Problem definition, architecture decisions, t
 ## License
 
 MIT – see [LICENSE](LICENSE).
-
----
-
-## 🇵🇱 Po polsku
-
-Overhear to rozszerzenie do Chrome'a, które słucha dźwięku z jednej karty (radio internetowe, transmisja, YouTube, zagraniczna telewizja), zamienia mowę na tekst Whisperem, tłumaczy i pokazuje napisy na stronie. Opcjonalnie czyta tłumaczenie lektorem i pokazuje tytuł granej piosenki.
-
-**Szybki start za darmo:** darmowy klucz z [console.groq.com](https://console.groq.com) → `chrome://extensions` → Tryb dewelopera → Załaduj rozpakowane → ikona 👂 → zestaw *Free* → wklej klucz → **Start on this tab**.
-
-Tłumaczenie domyślnie robi wbudowany tłumacz Chrome'a, który działa na komputerze i jest darmowy. Lepsze tłumaczenie daje DeepL (darmowy plan) albo model językowy, a wszystkich dostawców opisują sekcje powyżej.
